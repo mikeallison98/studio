@@ -1,1 +1,5 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/suggest-optimal-payoff-order.ts';
+import '@/ai/flows/explain-credit-score-impact.ts';
