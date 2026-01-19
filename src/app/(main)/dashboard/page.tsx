@@ -7,13 +7,12 @@ import {
 } from '@/components/ui/card';
 import DebtChart from '@/components/dashboard/debt-chart';
 import { debts } from '@/lib/data';
-import { ArrowDown, ArrowUp, DollarSign, CalendarDays } from 'lucide-react';
+import { ArrowDown, TrendingUp, DollarSign, CalendarDays } from 'lucide-react';
 
 export default function DashboardPage() {
   const totalDebt = debts.reduce((sum, debt) => sum + debt.balance, 0);
   const estimatedDebtFreeDate = 'July 2028';
   const monthlyPayoffProgress = 1250;
-  const interestSavings = 1234.56;
 
   return (
     <div className="flex flex-col gap-6">
@@ -63,20 +62,16 @@ export default function DashboardPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              Interest Avoided
+              Progress vs. Plan
             </CardTitle>
-            <ArrowUp className="h-4 w-4 text-primary" />
+            <TrendingUp className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-primary">
-              $
-              {interestSavings.toLocaleString('en-US', {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2,
-              })}
+              5 months
             </div>
             <p className="text-xs text-muted-foreground">
-              Thanks to your extra payments
+              ahead of schedule
             </p>
           </CardContent>
         </Card>

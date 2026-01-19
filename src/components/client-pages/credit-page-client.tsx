@@ -55,9 +55,9 @@ export default function CreditPageClient() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>AI Credit Coach</CardTitle>
+        <CardTitle>Credit Score Simulator</CardTitle>
         <CardDescription>
-          See how actions might affect your credit score.
+          See how different actions might affect your credit score.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">

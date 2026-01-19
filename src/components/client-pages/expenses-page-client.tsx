@@ -130,9 +130,24 @@ export default function ExpensesPageClient({ initialExpenses }: { initialExpense
   const handleAddExpense = (newExpense: Omit<Expense, 'id'>) => {
     const newExpenseWithId = { ...newExpense, id: crypto.randomUUID() };
     setExpenses([newExpenseWithId, ...expenses]);
+
+    // Behavioral feedback logic
+    const remainingForDebt = 1805; // Mock value from budget page
+    const dailyPayoffRate = remainingForDebt / 30;
+    const delayInDays = Math.ceil(newExpense.amount / dailyPayoffRate);
+    
     toast({
       title: 'Expense Added',
-      description: `${newExpense.name} for $${newExpense.amount} has been added.`,
+      description: (
+        <>
+          <p>{`${newExpense.name} for $${newExpense.amount} has been added.`}</p>
+          {delayInDays > 0 && (
+            <p className="mt-2 font-semibold text-muted-foreground">
+              This purchase could delay your debt-free date by ~{delayInDays} {delayInDays === 1 ? 'day' : 'days'}.
+            </p>
+          )}
+        </>
+      )
     });
   };
 

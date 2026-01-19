@@ -83,6 +83,9 @@ export default function BudgetPage() {
                 <span className="font-mono text-muted-foreground">$</span>
                 <Input id="extra-payment" type="number" placeholder="e.g., 200" />
               </div>
+               <p className="text-sm text-muted-foreground pt-2">
+                An extra <span className="font-semibold text-primary">$200</span>/month could save you <span className="font-semibold text-primary">$2,450</span> in interest.
+              </p>
             </div>
             <div className="flex items-center justify-center text-center p-4 bg-muted/50 rounded-lg">
                 <div className="flex items-center gap-4">

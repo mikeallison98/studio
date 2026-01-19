@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import {
   suggestOptimalPayoffOrder,
-  type SuggestOptimalPayoffOrderInput,
+  type SuggestOptimalPayoffOrderOutput,
 } from '@/ai/flows/suggest-optimal-payoff-order';
 import type { Debt, PayoffStrategy } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -30,6 +30,12 @@ import {
   DialogFooter,
   DialogDescription,
 } from '@/components/ui/dialog';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Loader2, PlusCircle, Wand2 } from 'lucide-react';
@@ -167,7 +173,7 @@ export default function DebtPageClient({
   initialDebts: Debt[];
 }) {
   const [debts, setDebts] = useState<Debt[]>(initialDebts);
-  const [suggestion, setSuggestion] = useState('');
+  const [suggestion, setSuggestion] = useState<SuggestOptimalPayoffOrderOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [strategy, setStrategy] = useState<PayoffStrategy>('avalanche');
   const { toast } = useToast();
@@ -183,7 +189,7 @@ export default function DebtPageClient({
 
   const handleGetSuggestion = async () => {
     setIsLoading(true);
-    setSuggestion('');
+    setSuggestion(null);
     try {
       const formattedDebts: SuggestOptimalPayoffOrderInput = debts.map(
         (d) => ({
@@ -265,9 +271,71 @@ export default function DebtPageClient({
               Suggest Optimal Order
             </Button>
             {suggestion && (
-              <div className="p-4 bg-muted/50 rounded-lg text-sm">
-                <p className="font-semibold text-primary mb-2">AI Recommendation</p>
-                <p className="text-muted-foreground">{suggestion}</p>
+              <div className="p-4 bg-muted/50 rounded-lg text-sm space-y-4">
+                <div>
+                  <p className="font-semibold text-primary mb-2">AI Recommendation</p>
+                  <p className="text-muted-foreground">{suggestion.recommendation}</p>
+                </div>
+
+                <Accordion type="single" collapsible className="w-full text-xs">
+                  <AccordionItem value="comparison">
+                    <AccordionTrigger className="text-sm">Strategy Comparison</AccordionTrigger>
+                    <AccordionContent className="space-y-2 pt-2">
+                      <div className="flex justify-between items-center">
+                        <p className="font-semibold text-card-foreground">Faster Payoff:</p>
+                        <Badge variant={suggestion.fasterMethod === 'avalanche' ? 'default' : 'secondary'}>
+                          {suggestion.fasterMethod.charAt(0).toUpperCase() + suggestion.fasterMethod.slice(1)}
+                        </Badge>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <p className="font-semibold text-card-foreground">More Interest Saved:</p>
+                        <Badge variant={suggestion.interestSavingMethod === 'avalanche' ? 'default' : 'secondary'}>
+                          {suggestion.interestSavingMethod.charAt(0).toUpperCase() + suggestion.interestSavingMethod.slice(1)}
+                        </Badge>
+                      </div>
+                    </AccordionContent>
+                  </AccordionItem>
+                  <AccordionItem value="avalanche">
+                    <AccordionTrigger className="text-sm">Debt Avalanche</AccordionTrigger>
+                    <AccordionContent className="space-y-3 pt-2">
+                      <p className="text-muted-foreground">{suggestion.avalanche.description}</p>
+                      <div className="font-medium text-card-foreground">Payoff Time: {suggestion.avalanche.payoffTime}</div>
+                      <div className="font-medium text-card-foreground">Interest Saved: <span className='text-primary'>{suggestion.avalanche.interestSaved}</span></div>
+                      <div>
+                        <p className="font-semibold text-primary">Pros:</p>
+                        <ul className="list-disc list-inside text-muted-foreground">
+                          {suggestion.avalanche.pros.map((pro, i) => <li key={i}>{pro}</li>)}
+                        </ul>
+                      </div>
+                      <div>
+                        <p className="font-semibold text-destructive">Cons:</p>
+                        <ul className="list-disc list-inside text-muted-foreground">
+                          {suggestion.avalanche.cons.map((con, i) => <li key={i}>{con}</li>)}
+                        </ul>
+                      </div>
+                    </AccordionContent>
+                  </AccordionItem>
+                  <AccordionItem value="snowball">
+                    <AccordionTrigger className="text-sm">Debt Snowball</AccordionTrigger>
+                    <AccordionContent className="space-y-3 pt-2">
+                        <p className="text-muted-foreground">{suggestion.snowball.description}</p>
+                        <div className="font-medium text-card-foreground">Payoff Time: {suggestion.snowball.payoffTime}</div>
+                        <div className="font-medium text-card-foreground">Interest Saved: <span className='text-primary'>{suggestion.snowball.interestSaved}</span></div>
+                        <div>
+                          <p className="font-semibold text-primary">Pros:</p>
+                          <ul className="list-disc list-inside text-muted-foreground">
+                            {suggestion.snowball.pros.map((pro, i) => <li key={i}>{pro}</li>)}
+                          </ul>
+                        </div>
+                        <div>
+                          <p className="font-semibold text-destructive">Cons:</p>
+                          <ul className="list-disc list-inside text-muted-foreground">
+                            {suggestion.snowball.cons.map((con, i) => <li key={i}>{con}</li>)}
+                          </ul>
+                        </div>
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
               </div>
             )}
           </CardContent>
